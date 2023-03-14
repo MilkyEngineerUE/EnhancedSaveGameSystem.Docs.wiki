@@ -39,4 +39,4 @@ ESGS has the following features:
 
 An example project built upon the FPS template with save game integration, 
 
-- [Save Game Example](https://github.com/MilkyEngineer/SaveGameExample)
+- [Save Game Example](https://github.com/MilkyEngineerUE/SaveGameExample)
