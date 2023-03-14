@@ -1,6 +1,6 @@
 # Install the Plugin
 
-1. Download the latest version of the plugin for your engine version [from here.](https://github.com/MilkyEngineer/EnhancedSaveGameSystem/releases)
+1. Download the latest version of the plugin for your engine version [from here.](https://github.com/MilkyEngineerUE/EnhancedSaveGameSystem/releases)
 2. Unzip to `[ProjectFolder]/Plugins/EnhancedSaveGameSystem/`
 
 # Enable the Plugin
