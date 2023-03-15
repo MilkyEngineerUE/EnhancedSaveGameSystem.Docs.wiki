@@ -15,7 +15,7 @@
 
 The easiest way to set up saving and loading is by creating a quick save and load input action.
 
-1. Open Project Settings->Input and add action mappings for `QuickSave` and `QuickLoad` (in this case, `F5` and `F6`):  
+1. Open Project Settings->Input and add action mappings for `QuickSave` and `QuickLoad` (in this case, `F6` and `F7`):  
 	![QuickSave and QuickLoad Action Mappings](img/action_mappings.png)
 2. Open (or create) your PlayerController Blueprint
 3. Add the input actions for `QuickSave` and `QuickLoad` to the PlayerController. From here, access the Save Game Subystem, and call [`SaveGame`](SaveGameSubsystem#SaveGame) and [`LoadMostRecentGame`](SaveGameSubsystem#LoadMostRecentGame).  
@@ -60,6 +60,3 @@ Additionally, by implementing the [`OnSerializeSaveGame`](SaveGameObject#OnSeria
 - serialize properties that otherwise can't be marked with the "SaveGame" specifier
 - use [`SerializeItem`](SaveGameFunctionLibrary#SerializeItem) to serialize variables of *any* type (due to its wildcard nature); and
 - conditionally serialize properties using [`SerializeItem`](SaveGameFunctionLibrary#SerializeItem) to reduce save game size
-
-For example, this implementation of `OnSerializeSaveGame` below is serializing out velocities whose properties aren't able to be marked "SaveGame", but also *only* serializes out the velocities if they are non-zero, thus reducing the size of the save game:
-	![Example OnSerializeSaveGame](./img/actor_onserializesavegame_velocity.png)
