@@ -15,7 +15,7 @@
 
 The easiest way to set up saving and loading is by creating a quick save and load input action.
 
-1. Open Project Settings. Add action mappings for `QuickSave` and `QuickLoad` (in this case, `F5` and `F6`):  
+1. Open Project Settings->Input and add action mappings for `QuickSave` and `QuickLoad` (in this case, `F5` and `F6`):  
 	![QuickSave and QuickLoad Action Mappings](img/action_mappings.png)
 2. Open (or create) your PlayerController Blueprint
 3. Add the input actions for `QuickSave` and `QuickLoad` to the PlayerController. From here, access the Save Game Subystem, and call [`SaveGame`](SaveGameSubsystem#SaveGame) and [`LoadMostRecentGame`](SaveGameSubsystem#LoadMostRecentGame).  
