@@ -1,6 +1,9 @@
 import json
 import re
 
+# TODO: Maybe nested collapsible trees?
+# https://gist.github.com/dotiful/0bd3516f42c6ca68479e64ad2942ac90 
+
 with open("_Sidebar.config.json", "r") as config_file:
     sidebar_config = json.load(config_file)
 
