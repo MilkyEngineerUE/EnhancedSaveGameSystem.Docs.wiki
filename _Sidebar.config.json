@@ -1,6 +1,8 @@
 {
 	"Home": null,
-	"API": {
+	"Quick-Start": "Quick Start",
+	"Versioning": false,
+	"API Reference": {
 		"SaveGameFunctionLibrary": null,
 		"SaveGameGlobalObject": null,
 		"SaveGameObject": "SaveGameObject Interface",
