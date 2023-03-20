@@ -4,6 +4,8 @@
 
 ## GetGUID
 
+## OnPreSerializeSaveGame
+
 ## OnSerializeSaveGame
 
 ## GetTransientDependencies

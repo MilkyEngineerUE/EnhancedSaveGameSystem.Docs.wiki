@@ -1,7 +1,13 @@
 {
 	"Home": null,
 	"Quick-Start": "Quick Start",
-	"Versioning": false,
+	"System": {
+		"System-Serialization": "Serialization",
+		"System-PluginSettings": false,
+		"System-LevelStreaming": "Level Streaming",
+		"System-GlobalSaveGameObjects": false,
+		"System-Versioning": false
+	},
 	"API Reference": {
 		"SaveGameFunctionLibrary": null,
 		"SaveGameGlobalObject": null,

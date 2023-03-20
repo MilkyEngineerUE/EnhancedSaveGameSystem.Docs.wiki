@@ -1,7 +1,19 @@
 import json
 import re
+import os
 
-with open("_Sidebar.config.json", "r") as config_file:
+import errno
+import logging
+
+warn_count = 0
+working_directory = os.path.dirname(os.path.realpath(__file__))
+
+def print_warning(warning):
+    global warn_count
+    warn_count += 1
+    logging.warning(str(warning))
+
+with open(os.path.join(working_directory, "_Sidebar.config.json"), "r") as config_file:
     sidebar_config = json.load(config_file)
 
 class QuoteContext:
@@ -35,16 +47,19 @@ class CollapsibleContext(QuoteContext):
 def iterate_document(file, key, display_name):
     with CollapsibleContext(file, display_name):
         sections = dict()
-        with open(key + ".md") as document:
-            matches = re.findall(re.compile(r'^(\#*?) (.*)', re.MULTILINE), document.read())
-            for match in matches:
-                section = re.sub(r'[^a-zA-Z0-9_-]', '-', match[1])
-                if section in sections:
-                    sections[section] += 1
-                    section += "-" + str(sections[section])
-                else:
-                    sections[section] = 0
-                print(("\t" * (len(match[0]) - 1)) + "- [" + match[1] + "](" + key + "#" + section + ")", file=file)
+        try:
+            with open(os.path.join(working_directory, key + ".md")) as document:
+                matches = re.findall(re.compile(r'^(\#*?) (.*)', re.MULTILINE), document.read())
+                for match in matches:
+                    section = re.sub(r'[^a-zA-Z0-9_-]', '-', match[1])
+                    if section in sections:
+                        sections[section] += 1
+                        section += "-" + str(sections[section])
+                    else:
+                        sections[section] = 0
+                    print(("\t" * (len(match[0]) - 1)) + "- [" + match[1] + "](" + key + "#" + section + ")", file=file)
+        except FileNotFoundError as e:
+            print_warning(e)
 
 def iterate_config(file, config):
     for key, value in config.items():
@@ -56,5 +71,10 @@ def iterate_config(file, config):
         elif value is None:
             iterate_document(file, key, key)
 
-with open("_Sidebar.md", "w") as sidebar_file:
+with open(os.path.join(working_directory, "_Sidebar.md"), "w") as sidebar_file:
     iterate_config(sidebar_file, sidebar_config)
+
+# TODO: Check resulting section links to see if they are valid or not
+
+if warn_count > 0:
+    input("See warnings above. Press Enter to continue...")

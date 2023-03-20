@@ -25,7 +25,6 @@ Will serialize (read if loading or write if saving) the value using the name of 
 | Archive (ref)		| The archive to read/write the value from/to (contains a structured archive that must only be used in this context) |
 | Value (ref)		| The property that needs to be serialized; if saving, value will be read from this property, if loading, value will be written to this property |
 | Save				| When saving, should this property be saved? |
-| Override Name		| If filled, will be used as the property name instead of the one automatically obtained by the provided property. Useful for deprecation. |
 | **Return Value**	| Returns true if this item was serialized |
 
 ## Example

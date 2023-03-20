@@ -13,8 +13,11 @@ ESGS has the following features:
 	- serialize unmodifiable properties using the [`SerializeItem`](SaveGameFunctionLibrary#SerializeItem) method (e.g., non-SaveGame engine properties)
 	- conditionally serialize properties, reducing the size of save games
 - Supports **any** serializable property type (including all container types and user-defined structures)
+- Serialize object instances like sub-objects and components using [`SerializeObjectInstance`](SaveGameFunctionLibrary#SerializeObjectInstance)
 - Easy versioning via project defined enums
+	- Versioning nodes keep reference to enum and validate for issues
 	- Easily migrate old save game data to newer versions of your game
+	- Convenience functions that manage ordered migrations
 - Automatically restores state of streamed in and out actors when level streaming
 - Dependency-based ordered loading of actors
 	- Ensures an actor is loaded *after* an actor it references
@@ -33,7 +36,7 @@ ESGS has the following features:
 
 # Planned Features
 - Save game slot metadata (i.e., thumbnails, descriptions, etc.)
-- Sub-object serialization (i.e., components)
+- Multithreaded Actor Serialization
 
 # Example Project
 
