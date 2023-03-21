@@ -57,7 +57,7 @@ Will serialize a version into the archive using the specified unique Key. When l
 
 ## Recommendations
 
-- The preferable way to use the Custom Version node is by using the helper methods that exist when you add a version definition to the ESGS project settings. That way, you can define and keep track of versions in a user-defined enumeration. You can read up more about this in the [Versioning section](System-Versioning)  
+- The preferable way to use the Custom Version node is by using the helper methods that exist when you add a version definition to the ESGS project settings. That way, you can define and keep track of versions in a user-defined enumeration. You can read up more about this in the [Versioning section](Versioning)  
 	![CustomVersion with Version Enum](./img/customversion_enum.png)
 - If you're using the Custom Version node to migrate old data, use the [`CustomVersionSequence`](#CustomVersionSequence) node.
 

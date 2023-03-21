@@ -30,7 +30,7 @@ For each level in the world:
 
 <blockquote>
 
-If the level is able to be serialized ([see here](System-LevelStreaming#Preventing-Levels-from-Being-Serialized)):
+If the level is able to be serialized ([see here](Level-Streaming#Preventing-Levels-from-Being-Serialized)):
 
 <blockquote>
 
