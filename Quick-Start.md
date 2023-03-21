@@ -31,7 +31,7 @@ The easiest way to set up saving and loading is by creating a quick save and loa
 	2. Go to the "Advanced" section in the property's details panel
 	3. Enable "SaveGame"  
 		!["SaveGame" Specifier](./img/savegame_specifier.png)
-4. *(optional)* If the player character is spawned (i.e., through the GameMode), we need to assign a Globally Unique Identifier (or GUID).
+4. *(optional)* If the player character is spawned through the `GameMode`, we need to assign a Globally Unique Identifier (or GUID).
 	1. Make a new variable of type [GUID](https://docs.unrealengine.com/BlueprintAPI/Guid/) called `SaveGUID`:  
 		![SaveGUID Variable](./img/saveguid.png)
 	2. Generate a value for `SaveGUID`:  
@@ -51,7 +51,7 @@ In general, steps 1-4 of the [*Serialize our Character*](#Serialize-our-Characte
 
 ## Actor GUIDs
 
-GUIDs are the main way that ESGS keeps track of spawned actors: if an actor is spawned, it **needs** to have a GUID assigned and returned by the [`GetGUID`](SaveGameObject#GetGUID) interface method. This is because an actor could be spawned at runtime before ESGS has a chance to spawn and load that actor itself, thus resulting in duplicates of the expected actor. By assigning a GUID, ESGS can load save game data into the existing spawned actor that shares the same GUID as the save game data.
+GUIDs are the main way that ESGS keeps track of spawned actors: if an actor is spawned, it can optionally assign itself a GUID and returned it in the [`GetGUID`](SaveGameObject#GetGUID) interface method. This is because an actor could be spawned at runtime before ESGS has a chance to spawn and load that actor itself, thus resulting in duplicates of the expected actor. By assigning a GUID, ESGS can load save game data into the existing spawned actor that shares the same GUID as the save game data.
 
 Loaded (non-spawned, level-added) actors are unique already, and thus don't need to be assigned a GUID.
 

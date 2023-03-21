@@ -13,7 +13,7 @@ Convenience node that will execute output pins in order (like a sequence), but p
 
 ## Example
 
-Check out the [example in SerializeItem below](#example-1).
+Check out the [examples in SerializeItem below](#examples).
 
 # SerializeItem
 
@@ -27,11 +27,14 @@ Will serialize (read if loading or write if saving) the value using the name of 
 | Save				| When saving, should this property be saved? |
 | **Return Value**	| Returns true if this item was serialized |
 
-## Example
+## Examples
+
+### Serialize Unmodifiable Variables
 
 In this example, we're unable use the "SaveGame" specifier to easily serialize the mesh component's velocity. So instead, we're serializing a local variable (using `SerializeItem`) that is used as a proxy for the velocity of our mesh component.  
 	![Serialize Velocity](./img/serializeitem_example_velocity.png)
 
+### Conditional Serialization
 `SerializeItem` can also conditionally save. For example, expanding the node will show the "Save" pin; by default, this is set to true, which allows the value to be saved out. If this were to be set to false (i.e. when the value of Velocity is zero), `SerializeItem` will not save out the specified value, and thus reducing the size of save games.
 	![Serialize Velocity](./img/serializeitem_example_conditional.png)
 

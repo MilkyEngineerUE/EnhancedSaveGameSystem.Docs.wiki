@@ -28,19 +28,34 @@
 <blockquote>
 
 <details>
+<summary>Saving and Loading</summary>
+<blockquote>
+
+- [Introduction](System-SavingAndLoading#introduction)
+- [Slots](System-SavingAndLoading#slots)
+	- [Types](System-SavingAndLoading#types)
+		- [Save](System-SavingAndLoading#save)
+		- [Checkpoint](System-SavingAndLoading#checkpoint)
+		- [Auto Save](System-SavingAndLoading#auto-save)
+- [Rotational Save Slots](System-SavingAndLoading#rotational-save-slots)
+- [Under the Hood](System-SavingAndLoading#under-the-hood)
+	- [On Save](System-SavingAndLoading#on-save)
+	- [On Load](System-SavingAndLoading#on-load)
+
+</blockquote>
+</details>
+<details>
 <summary>Serialization</summary>
 <blockquote>
 
 - [Defining Serialization: Saving and Loading](System-Serialization#defining-serialization--saving-and-loading)
-- [Serialization Workflow](System-Serialization#serialization-workflow)
-	- [On Save](System-Serialization#on-save)
-	- [On Load](System-Serialization#on-load)
 - [Actor Serialization](System-Serialization#actor-serialization)
 	- [Assigning the SaveGameObject Interface](System-Serialization#assigning-the-savegameobject-interface)
 	- [Serializing Properties](System-Serialization#serializing-properties)
-	- [Event Graph Serialization](System-Serialization#event-graph-serialization)
 	- [Serialization in OnSerializeSaveGame](System-Serialization#serialization-in-onserializesavegame)
 	- [Spawned versus Level Placed Actors](System-Serialization#spawned-versus-level-placed-actors)
+		- [Level Placed Actors](System-Serialization#level-placed-actors)
+		- [Spawned Actors](System-Serialization#spawned-actors)
 
 </blockquote>
 </details>
@@ -65,14 +80,16 @@
 - [SerializeSequence](SaveGameFunctionLibrary#serializesequence)
 	- [Example](SaveGameFunctionLibrary#example)
 - [SerializeItem](SaveGameFunctionLibrary#serializeitem)
-	- [Example](SaveGameFunctionLibrary#example-1)
+	- [Examples](SaveGameFunctionLibrary#examples)
+		- [Serialize Unmodifiable Variables](SaveGameFunctionLibrary#serialize-unmodifiable-variables)
+		- [Conditional Serialization](SaveGameFunctionLibrary#conditional-serialization)
 - [SerializeObjectInstance](SaveGameFunctionLibrary#serializeobjectinstance)
-	- [Example](SaveGameFunctionLibrary#example-2)
+	- [Example](SaveGameFunctionLibrary#example-1)
 - [CustomVersion](SaveGameFunctionLibrary#customversion)
 	- [Recommendations](SaveGameFunctionLibrary#recommendations)
-	- [Example](SaveGameFunctionLibrary#example-3)
+	- [Example](SaveGameFunctionLibrary#example-2)
 - [CustomVersionSequence](SaveGameFunctionLibrary#customversionsequence)
-	- [Example](SaveGameFunctionLibrary#example-4)
+	- [Example](SaveGameFunctionLibrary#example-3)
 
 </blockquote>
 </details>
