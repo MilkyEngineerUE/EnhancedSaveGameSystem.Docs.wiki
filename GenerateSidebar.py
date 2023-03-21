@@ -59,7 +59,7 @@ def iterate_document(file, key, display_name):
                 references.add(key)
                 document_text = document.read()
                 # Find all headings in this document
-                for heading in re.findall(re.compile(r'^(\#*?) (.*)', re.MULTILINE), document_text):
+                for heading in re.findall(re.compile(r'^(#\#*?) (.*)', re.MULTILINE), document_text):
                     section = re.sub(r'[^a-zA-Z0-9_-]', '-', heading[1])
                     if section in sections:
                         sections[section] += 1

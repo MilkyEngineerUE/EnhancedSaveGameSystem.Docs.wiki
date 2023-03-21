@@ -122,7 +122,7 @@ When needing to serialize properties that can't be marked "SaveGame" or when wan
 
  This `OnSerializeSaveGame` event is called on serialization, meaning that it is called **both** when saving and loading a save game archive. This means that any node called within `OnSerializeSaveGame` that has an `Archive` parameter (of type `SaveGameArchive`), will be context sensitive and be reading from the archive on load, and writing to the archive on save. So when serializing, this means we only have to define what gets serialized *once*, instead of implementing separate `OnLoad` and `OnSave` events. This reduces the possibility of developer error, because you only serialize a property **once** instead of having to add individual read and write property nodes to the `OnLoad` and `OnSave` events.
  
- For example, the [`SerializeItem`](SaveGameFunctionLibrary#SerializeItem) node takes a property and writes it to the archive (if saving) or loads the saved value from the archive into the property (if loading). As you can see, we only need a single serialize node for each property, instead of two nodes (a save/write and a load/read).
+For example, the [`SerializeItem`](SaveGameFunctionLibrary#SerializeItem) node takes a property and writes it to the archive (if saving) or loads the saved value from the archive into the property (if loading). As you can see, we only need a single serialize node for each property, instead of two nodes (a save/write and a load/read).
 
 ![OnSerializeSaveGame Multiple Serialize](./img/onserializesavegame_multiple.png)  
 **Note**: The `LastHitBone` and `LastHitLocation` variables could instead be marked "SaveGame", but are being used like above for explanation.
