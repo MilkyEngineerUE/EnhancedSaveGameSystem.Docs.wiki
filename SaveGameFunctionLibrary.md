@@ -35,6 +35,10 @@ In this example, we're unable use the "SaveGame" specifier to easily serialize t
 `SerializeItem` can also conditionally save. For example, expanding the node will show the "Save" pin; by default, this is set to true, which allows the value to be saved out. If this were to be set to false (i.e. when the value of Velocity is zero), `SerializeItem` will not save out the specified value, and thus reducing the size of save games.
 	![Serialize Velocity](./img/serializeitem_example_conditional.png)
 
+# SerializeObjectInstance
+
+## Example
+
 # CustomVersion
 
 Will serialize a version into the archive using the specified unique Key. When loading, will return the saved version for that Key. Use this to migrate old save data to your new data layout in newer versions.  
@@ -50,7 +54,7 @@ Will serialize a version into the archive using the specified unique Key. When l
 
 ## Recommendations
 
-- The preferable way to use the Custom Version node is by using the helper methods that exist when you add a version definition to the ESGS project settings. That way, you can define and keep track of versions in a user-defined enumeration. You can read up more about this in the [Versioning section](Versioning)  
+- The preferable way to use the Custom Version node is by using the helper methods that exist when you add a version definition to the ESGS project settings. That way, you can define and keep track of versions in a user-defined enumeration. You can read up more about this in the [Versioning section](System-Versioning)  
 	![CustomVersion with Version Enum](./img/customversion_enum.png)
 - If you're using the Custom Version node to migrate old data, use the [`CustomVersionSequence`](#CustomVersionSequence) node.
 
